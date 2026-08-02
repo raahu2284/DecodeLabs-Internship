@@ -1,120 +1,73 @@
-# Mood-Based Rule Chatbot 1.0
+# DecodeLabs-Internship
 
-**Project 1 — Artificial Intelligence Industrial Training Kit**
-DecodeLabs | Batch 2026
+This repository contains the projects I completed during my AI Internship at DecodeLabs. These projects focus on applying Artificial Intelligence and Machine Learning concepts through hands-on implementation using Python and various AI libraries.
 
----
+## Projects
 
-## Overview
-
-This project is a **rule-based AI chatbot** built as the foundational milestone of the DecodeLabs AI Engineering track. Rather than relying on machine learning or generative models, the chatbot uses deterministic **control flow and dictionary-based logic** to interpret user input and generate predefined responses.
-
-The goal of this project is to demonstrate a solid understanding of:
-- Control flow and decision-making logic
-- Continuous input/output loops
-- Dictionary-based data lookup (as an efficient alternative to long `if-elif` chains)
-- Basic conversational design patterns
-
-As an additional feature beyond the core specification, this chatbot also includes a **mood-detection system** that adjusts the tone of its responses based on the user's emotional state.
+### 📅 Week 1 – Rule-Based AI Chatbot
+- Built using Python and Streamlit
+- Developed a rule-based chatbot with predefined responses
+- Implemented conditional logic for user interaction
+- Designed a simple and interactive user interface
 
 ---
 
-## Features
-
-### Core Features (Base Requirement)
-- **Continuous conversation loop** — the chatbot runs indefinitely until an exit command is given.
-- **Input sanitization** — all user input is normalized (lowercased and trimmed) before processing.
-- **Dictionary-based knowledge base** — responses are looked up via `dict.get()`, providing constant-time lookup instead of a linear `if-elif` ladder.
-- **Fallback handling** — any unrecognized input returns a default "I do not understand" response instead of crashing.
-- **Exit strategy** — the loop cleanly terminates on any of several exit commands (`bye`, `exit`, `quit`, `goodbye`, `i'm outta here`).
-- **Empty input handling** — blank input is caught and prompts the user to try again.
-
-### Additional Features
-- **Mood detection and adaptive tone**
-  The chatbot asks the user how they're feeling at the start of the conversation, and continues to listen for mood-related keywords throughout the chat. Based on the detected mood (`neutral`, `low`, or `good`), it selects from one of three separate response dictionaries — allowing the same command (e.g. `hello`) to produce a different tone depending on context.
-
-- **Randomized responses**
-  The `"how are you"` intent uses `random.choice()` to select from multiple possible replies, adding variation to repeated interactions.
-
-- **Basic abuse/profanity filtering**
-  User input is checked against a list of disallowed words. If detected, the bot responds with a moderation message instead of processing the input further, without ending the conversation.
-
-- **Startup banner**
-  A short intro header is displayed when the program starts, identifying the chatbot and project.
+### 📅 Week 2 – Credit Card Fraud Detection
+- Built a Machine Learning classification model
+- Used a Kaggle Credit Card Fraud Detection dataset
+- Performed data preprocessing and feature analysis
+- Trained a Decision Tree Classifier
+- Evaluated model performance using classification metrics
 
 ---
 
-## How It Works
-
-1. The program prints an introductory banner and greets the user.
-2. It asks the user how they are feeling and sets an initial mood (`neutral`, `low`, or `good`) based on keyword matching.
-3. The chatbot then enters a continuous loop, where for every input it checks, in order:
-   - Is the input abusive? → respond with a moderation message.
-   - Does it contain a happy/sad keyword? → update the mood and acknowledge it.
-   - Is it asking "how are you"? → return a random reply.
-   - Is it an exit command? → say goodbye and end the loop.
-   - Is it empty? → ask the user to type something.
-   - Otherwise → look up the input in the mood-appropriate response dictionary and reply accordingly.
-
----
-
-## Tech Stack
-
-- **Language:** Python 3
-- **Libraries used:** `random` (standard library only — no external dependencies)
+### 📅 Week 3 – AI Movie Recommendation System
+- Developed an AI-based Movie Recommendation System
+- Built using Python and Pandas
+- Used a Kaggle Movie Dataset
+- Recommends movies based on user-selected genre and minimum rating
+- Displays movie details including:
+  - Rating
+  - Release Year
+  - Director
+  - Writer
+  - Country
 
 ---
 
-## Running the Project
-
-1. Ensure Python 3 is installed.
-2. Run the script:
-   ```bash
-   python mood_chatbot_with_intro.py
-   ```
-3. Follow the on-screen prompts. Type `exit`, `quit`, `bye`, or `goodbye` at any time to end the conversation.
-
----
-
-## Example Interaction
-
-```
-==================================================
-        Mood-Based Rule Chatbot 1.0
-   A DecodeLabs Internship Project by Talha Gillani
-==================================================
-
-Bot: Hello! Type 'exit' or 'quit' to end our chat.
-Bot: Before we start, how are you feeling today? (happy / sad / okay): sad
-Bot: I'm sorry to hear that. I'll keep things gentle today.
-You: hello
-Bot: Hey... I hope things get better. What's up?
-You: i am happy
-Bot: Glad to hear that! I'll keep things upbeat now.
-You: hello
-Bot: Heyyy! Love the energy today!
-You: exit
-Bot: Goodbye! Have a great day.
-```
+### 📅 Week 4 – Image Recognition (Basic)
+- Developed a basic Image Recognition system using Python
+- Implemented in Google Colab
+- Used TensorFlow's pre-trained MobileNetV2 model
+- Performed image preprocessing and classification
+- Recognized uploaded images using a pre-trained deep learning model
+- Displayed the top 3 predicted classes with confidence scores
+- Gained hands-on experience with transfer learning and computer vision
 
 ---
 
-## Known Limitations
+## 🛠️ Technologies Used
 
-- **Keyword-based, not true sentiment understanding.** Mood detection relies on substring matching (e.g. the word "sad" anywhere in a sentence), so it can be triggered inaccurately by phrases like "I am *not* sad." True sentiment analysis would require NLP/ML techniques, which are outside the scope of this rule-based milestone.
-- **Exact-match dictionary lookups.** Recognized intents must match a predefined key exactly (after lowercasing); the bot does not understand paraphrased or partially matching queries outside of the mood/abuse/exit keyword checks.
-- **No persistent memory.** The chatbot does not retain conversation history between sessions.
+- Python
+- Google Colab
+- Streamlit
+- TensorFlow
+- Keras (MobileNetV2)
+- Pandas
+- NumPy
+- Matplotlib
+- Pillow
+- Scikit-learn
 
----
+## 🎯 Skills Gained
 
-## Author
-
-**Talha Gillani**
-Intern, DecodeLabs — Batch 2026
-Artificial Intelligence Industrial Training Kit, Project 1
-
----
-
-## License
-
-This project was developed for educational purposes as part of the DecodeLabs internship program.
+- Artificial Intelligence
+- Machine Learning
+- Deep Learning
+- Computer Vision
+- Data Preprocessing
+- Image Classification
+- Recommendation Systems
+- Model Evaluation
+- Python Programming
+- Streamlit Application Development
